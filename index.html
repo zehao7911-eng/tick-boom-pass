@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3288e6" />
+  <title>TICK-BOOM PASS! — 3D Daredevil Bomb Party</title>
+  <link rel="stylesheet" href="./css/style.css?v=3" />
+</head>
+<body>
+  <main id="portrait-stage" aria-label="Tick-Boom Pass 3D Party Bomb Duel">
+    <canvas id="gl-canvas"></canvas>
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- TOP HUD: Mode Switch (4P PARTY / 2P DUEL), Score & Sound -->
+    <header id="hud-top">
+      <button id="mode-btn" class="hud-pill mode-btn" type="button" aria-label="Switch Game Mode">
+        <span class="mode-dot"></span>
+        <span id="mode-label">4P PARTY</span>
+      </button>
+
+      <div id="score-pill" class="hud-pill score-pill">
+        <span class="star-ico">★</span>
+        <span id="score-val">0</span>
+      </div>
+
+      <button id="sound-btn" class="hud-pill icon-btn" type="button" aria-label="Toggle Sound" aria-pressed="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>
+      </button>
+    </header>
+
+    <!-- COMPACT 4-PLAYER / 2-PLAYER LIVES ROSTER STRIP -->
+    <section id="roster-bar" aria-live="polite">
+      <div class="seat-chip active" data-seat="0"><span class="s-dot c0"></span><span class="s-name">YOU</span><span class="s-hp">♥♥</span></div>
+      <div class="seat-chip" data-seat="1"><span class="s-dot c1"></span><span class="s-name">LUNA</span><span class="s-hp">♥♥</span></div>
+      <div class="seat-chip" data-seat="2"><span class="s-dot c2"></span><span class="s-name">KAI</span><span class="s-hp">♥♥</span></div>
+      <div class="seat-chip" data-seat="3"><span class="s-dot c3"></span><span class="s-name">MAX</span><span class="s-hp">♥♥</span></div>
+    </section>
+
+    <!-- LIVE FUSE HEAT & DAREDEVIL COOK MULTIPLIER BAR -->
+    <div id="fuse-bar" aria-live="polite">
+      <span id="cook-badge" class="cook-badge">COOK ×1</span>
+      <div class="fuse-track">
+        <div id="fuse-fill" class="fuse-fill"></div>
+      </div>
+      <span id="fuse-status">WARMING</span>
+    </div>
+
+    <!-- ANIMATED REWARD MEDALS, CALLOUTS & REFLEX DEFLECT BUTTON -->
+    <div id="reward-layer" aria-live="polite"></div>
+    <div id="callout" class="hidden" aria-live="assertive"></div>
+
+    <button id="deflect-btn" class="hidden" type="button" aria-label="Deflect Curve Bomb">
+      🛡️ TAP TO DEFLECT!!
+    </button>
+
+    <!-- SLIM BOTTOM COACH & INSTANT PASS / FAKE CONTROLS -->
+    <footer id="bottom-dock">
+      <div id="coach-pill" aria-live="polite">
+        <span class="coach-dot"></span>
+        <span id="coach-text">HOLD TO COOK ×5 — TAP OR SWIPE A RIVAL TO PASS!</span>
+      </div>
+
+      <div id="action-row" class="action-row">
+        <button id="fake-btn" class="act-btn fake-btn" type="button">🎭 FAKE</button>
+        <button class="act-btn pass-btn" data-target="1" type="button">← LUNA</button>
+        <button class="act-btn pass-btn" data-target="2" type="button">↑ KAI</button>
+        <button class="act-btn pass-btn" data-target="3" type="button">MAX →</button>
+      </div>
+    </footer>
+
+    <!-- CHAMPION TROPHY OVERLAY WITH 3-STAR RATING & MVP BADGE -->
+    <section id="result-panel" class="hidden" aria-label="Match Results">
+      <div class="result-card">
+        <div id="result-emblem" class="result-emblem">🏆</div>
+        <div id="result-stars" class="star-row" aria-label="Match Star Rating">
+          <span class="res-star" data-idx="0">★</span>
+          <span class="res-star mid" data-idx="1">★</span>
+          <span class="res-star" data-idx="2">★</span>
+        </div>
+        <h1 id="result-title">PARTY CHAMP!</h1>
+        <div id="result-mvp" class="mvp-pill">🔥 DAREDEVIL KING</div>
+        <p id="result-sub">LAST SURVIVOR AT THE BEACH CLUB!</p>
+
+        <div class="stat-row">
+          <div class="stat-box">
+            <span class="stat-k">SCORE</span>
+            <strong id="res-score">0</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-k">MAX COOK</span>
+            <strong id="res-cook">×1</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-k">DEFLECTS</span>
+            <strong id="res-deflects">0</strong>
+          </div>
+        </div>
+
+        <button id="replay-btn" type="button">PLAY AGAIN</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js?v=3"></script>
+</body>
+</html>
